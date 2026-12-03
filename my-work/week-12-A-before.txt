@@ -1,0 +1,14 @@
+
+Atrium directory check
+
+  Check                       Expected        Got                       Result
+  Search for Keane            Bob Keane       Bob Keane                 GREEN
+  Search for Morgan Doyle'    nobody          page breaks (500)         RED
+  Search for ' OR '1'='1      nobody          everyone                  RED
+  Page summary for <u>W9</u>  shown as text   acted on by the browser   RED
+
+1 green, 3 red.
+  RED: Search for Morgan Doyle'. The typed text changed the database query.
+  RED: Search for ' OR '1'='1. The typed text changed the database query.
+  RED: Page summary for <u>W9</u>. The page summary prints the search text without escaping it.
+
